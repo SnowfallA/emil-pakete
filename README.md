@@ -1,0 +1,72 @@
+# EMIL – Einsatzmonitoring Linux
+
+Einsatzmonitoring für Feuerwehren: Einsätze vom WAS und aus der LFK, Alarmierung per App und E-Mail,
+Einsatzausdrucke, Einsatzkartei, Alarmpläne, Atemschutzüberwachung, Termine und Weboberfläche. Läuft als Dienst auf
+Debian (amd64 und arm64), am einfachsten in einem Container auf Proxmox.
+
+Hier liegen nur die fertigen Pakete und Installationsskripte – unter [Releases](../../releases/latest).
+
+## Proxmox: ein Befehl
+
+In der Shell des Proxmox-Hosts als root:
+
+```bash
+bash -c "$(curl -fsSL https://github.com/SnowfallA/emil-pakete/releases/latest/download/emil.sh)"
+```
+
+Das Skript fragt alles ab und zeigt vor dem Anlegen eine Übersicht, in der sich jede Angabe noch ändern lässt:
+
+1. Auswahl: neuen Container anlegen, neue Version einspielen, Einstellungen ändern, root-Passwort setzen, Netz der
+   WAS-Endstelle einrichten
+2. Container: Nummer, Name, Adresse (oder dhcp), Speicher, Kerne, Arbeitsspeicher, Platte, root-Passwort
+3. Netz der WAS-Endstelle: zweite Netzwerkkarte mit einer Adresse aus `192.168.130.x` (Vorgabe, abwählbar)
+4. Danach im Container die Einrichtung von EMIL: Feuerwehr, Erreichbarkeit, Datenbank, WAS, Drucker, E-Mail, LFK,
+   Einsatz-App
+
+Am Ende stehen die Adresse der Weboberfläche und das Passwort für die erste Anmeldung (Benutzer `admin`).
+
+Derselbe Befehl später noch einmal: neue Version einspielen oder Einstellungen ändern. Direkt geht es auch:
+
+```bash
+bash -c "$(curl -fsSL https://github.com/SnowfallA/emil-pakete/releases/latest/download/emil.sh)" emil --update 120
+bash -c "$(curl -fsSL https://github.com/SnowfallA/emil-pakete/releases/latest/download/emil.sh)" emil --help
+```
+
+Voraussetzungen: Proxmox VE 8 oder 9, Internet am Host und im Container. Angelegt wird ein unprivilegierter
+Debian-13-Container (2 Kerne, 2 GB Arbeitsspeicher, 16 GB Platte als Vorgabe).
+
+## Eigener Rechner, VM oder Raspberry Pi
+
+Debian 12/13, Ubuntu oder Raspberry Pi OS (64 Bit):
+
+```bash
+sudo bash -c "$(curl -fsSL https://github.com/SnowfallA/emil-pakete/releases/latest/download/emil-installieren.sh)"
+```
+
+Installiert das Paket oder spielt eine neue Version ein und startet die Einrichtung. Einstellungen später ändern:
+`sudo emil-einrichten`.
+
+## Von Hand
+
+Paket aus dem [neuesten Release](../../releases/latest) laden und installieren, dann einrichten:
+
+```bash
+sudo apt install ./emil_<version>_amd64.deb
+sudo emil-einrichten
+```
+
+## Dateien eines Releases
+
+| Datei | Zweck |
+|---|---|
+| `emil_<version>_amd64.deb` | EMIL für PC, Server, Proxmox |
+| `emil_<version>_arm64.deb` | EMIL für Raspberry Pi und andere ARM-Rechner (64 Bit) |
+| `emil.sh` | Ein-Befehl-Einrichtung auf einem Proxmox-Host (lädt `emil-lxc.sh`) |
+| `emil-lxc.sh` | Container anlegen, aktualisieren, einrichten (`--help` zeigt alle Angaben) |
+| `emil-installieren.sh` | Installation und Einrichtung direkt auf dem Zielrechner |
+| `emil-altdaten_<version>_linux-*.tar.gz` | Werkzeug für die Datenübernahme aus dem bisherigen System |
+| `SHA256SUMS` | Prüfsummen: `sha256sum -c SHA256SUMS` |
+
+Daten und Einstellungen bleiben bei einem Update erhalten (`/var/lib/emil`, `/etc/emil/emil.json`).
+
+© David Luger. Lizenzen der enthaltenen fremden Bestandteile: im Paket unter `/usr/share/doc/emil/copyright`.
