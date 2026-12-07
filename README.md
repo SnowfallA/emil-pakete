@@ -37,7 +37,9 @@ Debian-13-Container (2 Kerne, 2 GB Arbeitsspeicher, 16 GB Platte als Vorgabe).
 
 ## Proxmox: neuer Server komplett
 
-Datenbank (PostgreSQL), Mobil-Dienst der Atemschutz-Verwaltung und EMIL in je einem Container, mit einem Befehl:
+Datenbank (PostgreSQL), Mobil-Dienst der Atemschutz-Verwaltung und EMIL in je einem Container, mit einem Befehl.
+EMIL wird dabei mit dem Mobil-Dienst gekoppelt: Die Atemschutzüberwachung in der Weboberfläche nimmt Träger und
+Geräte aus der Atemschutz-Verwaltung und übergibt abgeschlossene Überwachungen dorthin.
 
 ```bash
 bash -c "$(curl -fsSL https://github.com/SnowfallA/emil-pakete/releases/latest/download/emil-komplett.sh)"
@@ -45,6 +47,16 @@ bash -c "$(curl -fsSL https://github.com/SnowfallA/emil-pakete/releases/latest/d
 
 Die Passwörter der Datenbank und die erste Anmeldung bei EMIL stehen danach auf dem Proxmox-Host in
 `/root/emil-zugangsdaten-<Datum>.txt`. **In einen Passwortmanager übernehmen und die Datei danach löschen.**
+
+Vorher fragt das Skript, ob es die Grundeinstellungen von Proxmox VE 8 oder 9 anpassen soll; jeder Punkt ist einzeln
+wählbar: Debian-Quellen richtigstellen, Enterprise-Repository aus, No-Subscription-Repository an (auch für Ceph),
+Test-Repository eintragen (ausgeschaltet), Hinweis „No valid subscription“ aus (bleibt es auch nach Updates),
+Proxmox VE aktualisieren. Die alten Paketquellen sichert es vorher nach `/root/emil-apt-sicherung-<Datum>`.
+Nur diesen Teil, ohne Container:
+
+```bash
+bash -c "$(curl -fsSL https://github.com/SnowfallA/emil-pakete/releases/latest/download/emil-komplett.sh)" emil --nur-proxmox
+```
 
 ## Eigener Rechner, VM oder Raspberry Pi
 
@@ -73,7 +85,7 @@ sudo emil-einrichten
 | `emil_<version>_amd64.deb` | EMIL für PC, Server, Proxmox |
 | `emil_<version>_arm64.deb` | EMIL für Raspberry Pi und andere ARM-Rechner (64 Bit) |
 | `emil.sh` | Ein-Befehl-Einrichtung auf einem Proxmox-Host (lädt `emil-lxc.sh`) |
-| `emil-komplett.sh` | Neuer Server auf einem Proxmox-Host: Datenbank, Mobil-Dienst und EMIL in je einem Container |
+| `emil-komplett.sh` | Neuer Server auf einem Proxmox-Host: auf Wunsch die Grundeinstellungen von Proxmox VE, dann Datenbank, Mobil-Dienst und EMIL in je einem Container |
 | `emil-lxc.sh` | Container anlegen, aktualisieren, einrichten (`--help` zeigt alle Angaben) |
 | `emil-installieren.sh` | Installation und Einrichtung direkt auf dem Zielrechner |
 | `emil-altdaten_<version>_linux-*.tar.gz` | Werkzeug für die Datenübernahme aus dem bisherigen System |
