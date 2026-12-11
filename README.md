@@ -1,5 +1,8 @@
 # EMIL – Einsatzmonitoring Linux
 
+> **In Entwicklung.** EMIL ist noch nicht für andere Feuerwehren vorgesehen. Pakete und Skripte liegen hier, damit der
+> Server der eigenen Feuerwehr sie laden kann. Alles kann sich noch ändern.
+
 Einsatzmonitoring für Feuerwehren: Einsätze vom WAS und aus der LFK, Alarmierung per App und E-Mail,
 Einsatzausdrucke, Einsatzkartei, Alarmpläne, Atemschutzüberwachung, Termine und Weboberfläche. Läuft als Dienst auf
 Debian (amd64 und arm64), am einfachsten in einem Container auf Proxmox.
