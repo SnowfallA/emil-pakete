@@ -92,6 +92,10 @@ sudo emil-einrichten
 | `emil-lxc.sh` | Container anlegen, aktualisieren, einrichten (`--help` zeigt alle Angaben) |
 | `emil-installieren.sh` | Installation und Einrichtung direkt auf dem Zielrechner |
 | `emil-altdaten_<version>_linux-*.tar.gz` | Werkzeug für die Datenübernahme aus dem bisherigen System |
+| `EMIL-App_<version>.apk` | EMIL-App für Android |
+| `emil-monitor_<version>_all.deb`, `emil-monitor-kiosk_<version>_all.deb` | EMIL-Monitor (Anzeige für den Bildschirm im Feuerwehrhaus) für Debian und Raspberry Pi OS; der Kiosk zeigt ihn im Vollbild am Fernseher |
+| `emil-monitor-pi.sh` | EMIL-Monitor auf einem Raspberry Pi einrichten: `sudo ./emil-monitor-pi.sh --pakete github:SnowfallA/emil-pakete` (`--help` zeigt alle Angaben) |
+| `EMIL-Monitor-Windows.zip` | EMIL-Monitor für Windows, ohne Installation |
 | `SHA256SUMS` | Prüfsummen: `sha256sum -c SHA256SUMS` |
 
 Daten und Einstellungen bleiben bei einem Update erhalten (`/var/lib/emil`, `/etc/emil/emil.json`).
