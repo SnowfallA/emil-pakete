@@ -20,7 +20,7 @@ bash -c "$(curl -fsSL https://github.com/SnowfallA/emil-pakete/releases/latest/d
 Das Skript fragt alles ab und zeigt vor dem Anlegen eine Übersicht, in der sich jede Angabe noch ändern lässt:
 
 1. Auswahl: neuen Container anlegen, neue Version einspielen, Einstellungen ändern, root-Passwort setzen, Netz der
-   WAS-Endstelle einrichten
+   WAS-Endstelle einrichten, Zugang von außen einrichten (HTTPS mit Caddy in einem eigenen Container)
 2. Container: Nummer, Name, Adresse (oder dhcp), Speicher, Kerne, Arbeitsspeicher, Platte, root-Passwort
 3. Netz der WAS-Endstelle: zweite Netzwerkkarte mit einer Adresse aus `192.168.130.x` (Vorgabe, abwählbar)
 4. Danach im Container die Einrichtung von EMIL: Feuerwehr, Erreichbarkeit, Datenbank, WAS, Drucker, E-Mail, LFK,
@@ -42,7 +42,8 @@ Debian-13-Container (2 Kerne, 2 GB Arbeitsspeicher, 16 GB Platte als Vorgabe).
 
 Datenbank (PostgreSQL), Mobil-Dienst der Atemschutz-Verwaltung und EMIL in je einem Container, mit einem Befehl.
 EMIL wird dabei mit dem Mobil-Dienst gekoppelt: Die Atemschutzüberwachung in der Weboberfläche nimmt Träger und
-Geräte aus der Atemschutz-Verwaltung und übergibt abgeschlossene Überwachungen dorthin.
+Geräte aus der Atemschutz-Verwaltung und übergibt abgeschlossene Überwachungen dorthin. Auf Wunsch kommt ein vierter
+Container dazu: Caddy macht EMIL über HTTPS aus dem Internet erreichbar, für die App am Handy.
 
 ```bash
 bash -c "$(curl -fsSL https://github.com/SnowfallA/emil-pakete/releases/latest/download/emil-komplett.sh)"
